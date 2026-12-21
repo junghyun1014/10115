@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f5eadc" />
+  <title>멍든마음 | 작은 관심이 생명을 지킵니다</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" data-page="home" aria-label="멍든마음 홈">
+      <img class="brand-puppy" src="puppy-logo.png" alt="" />
+      <span>멍든마음</span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="메뉴 열기">☰</button>
+    <nav id="mainNav">
+      <button class="nav-link active" data-page="home">홈</button>
+      <button class="nav-link" data-page="write">제보하기</button>
+      <button class="nav-link" data-page="board">제보 게시판</button>
+      <button class="nav-link" data-page="info">보호 정보</button>
+      <button class="nav-link" data-page="map">동네 제보 지도</button>
+      <button class="nav-link" data-page="quiz">보호 퀴즈</button>
+      <button class="nav-link" data-page="my">나의 제보</button>
+      <div class="auth-nav" id="authNav">
+        <button type="button" class="nav-link auth-btn" id="openAuthModalBtn">로그인</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section id="homePage" class="page active">
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">작은 관심이 만드는 큰 변화</span>
+          <h1>외면하지 않는 마음,<br><em>동물을 지키는 시작</em></h1>
+          <p>도움이 필요한 동물을 발견했다면<br class="desktop-only"> 혼자 고민하지 말고 상황을 기록하고 올바른 도움을 찾아보세요.</p>
+          <div class="hero-actions">
+            <button class="btn primary" data-page="write">제보하러 가기 <span>→</span></button>
+            <button class="btn secondary" data-page="board">제보 게시판 보기</button>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="강아지 그림">
+          <div class="sun"></div>
+          <img class="hero-puppy" src="puppy-logo.png" alt="테두리 스티커 스타일의 갈색 강아지 멍든마음 마스코트" />
+        </div>
+      </div>
+
+      <section class="section-block">
+        <div class="section-heading">
+          <div><span class="eyebrow">HOW WE HELP</span><h2>멍든마음은 이렇게 도와요</h2></div>
+          <p>발견하고, 알리고, 함께 지켜요.</p>
+        </div>
+        <div class="feature-grid">
+          <button class="feature-card" data-page="write">
+            <span class="feature-icon peach">📝</span><strong>상황 제보하기</strong>
+            <span>사진과 상황을 기록해요.</span><b>제보하기 →</b>
+          </button>
+          <button class="feature-card" data-page="board">
+            <span class="feature-icon green">🐾</span><strong>제보 살펴보기</strong>
+            <span>다른 사람들이 공유한 사례를 확인해요.</span><b>게시판 보기 →</b>
+          </button>
+          <button class="feature-card" data-page="info">
+            <span class="feature-icon lavender">💚</span><strong>보호 방법 알아보기</strong>
+            <span>안전한 대처 방법을 확인해요.</span><b>정보 확인 →</b>
+          </button>
+          <button class="feature-card" data-page="map">
+            <span class="feature-icon peach">📍</span><strong>우리 동네 제보 지도</strong>
+            <span>지역별로 공유된 제보를 살펴봐요.</span><b>지도 보기 →</b>
+          </button>
+          <button class="feature-card" data-page="quiz">
+            <span class="feature-icon green">🧩</span><strong>동물 보호 상식 퀴즈</strong>
+            <span>퀴즈로 올바른 보호 방법을 배워요.</span><b>퀴즈 풀기 →</b>
+          </button>
+        </div>
+      </section>
+      <section class="notice-strip">
+        <span>🌱</span><div><strong>꼭 기억해 주세요</strong><p>위험한 상황에서는 직접 개입하지 말고 안전한 거리에서 도움을 요청하세요.</p></div>
+        <button class="text-button" data-page="info">자세히 보기 →</button>
+      </section>
+    </section>
+
+    <section id="writePage" class="page">
+      <div class="page-heading"><span class="eyebrow">REPORT</span><h1>도움이 필요한 동물을 발견했나요?</h1><p>확인한 사실을 차분하게 기록해 주세요. 추측보다는 직접 본 내용을 적는 것이 좋아요.</p></div>
+      <form id="reportForm" class="panel form-panel">
+        <div class="form-grid">
+          <label class="field full">제보 제목 <input id="reportTitle" maxlength="60" required placeholder="예: 도움이 필요한 강아지를 발견했어요" /></label>
+          <label class="field">상황 유형
+            <select id="reportType" required>
+              <option value="">선택해 주세요</option><option>방치 의심</option><option>학대 의심</option><option>다친 동물 발견</option><option>기타 보호 필요</option>
+            </select>
+          </label>
+          <label class="field">발견 지역 <input id="reportLocation" maxlength="40" required placeholder="예: 인천 ○○구 (상세 주소 제외)" /></label>
+          <label class="field">발견 날짜 <input id="reportDate" type="date" required /></label>
+          <label class="field">동물 종류
+            <select id="animalType"><option>강아지</option><option>고양이</option><option>기타 동물</option><option>잘 모르겠어요</option></select>
+          </label>
+          <label class="field full">상황 설명 <textarea id="reportDescription" rows="5" maxlength="700" required placeholder="언제, 어디에서, 어떤 상황을 보았는지 사실 위주로 적어 주세요."></textarea><small class="field-help">이름, 전화번호, 집 주소 등 개인정보는 적지 마세요.</small></label>
+          <div class="field full">
+            <span class="field-label">사진 첨부 (선택)</span>
+            <label class="upload-box" for="reportPhoto"><span>📷</span><strong>사진 선택하기</strong><small>이미지는 이 브라우저의 시연용 게시판에만 저장돼요.</small></label>
+            <input id="reportPhoto" type="file" accept="image/*" hidden />
+            <div id="photoPreview" class="photo-preview"></div>
+          </div>
+        </div>
+        <label class="check-row"><input type="checkbox" id="privacyCheck" required /> 개인정보나 타인의 얼굴·차량번호 등이 노출되지 않았는지 확인했어요.</label>
+        <div class="form-actions">
+          <button type="button" class="btn secondary" data-page="home">취소</button>
+          <button type="button" id="saveDraftBtn" class="btn secondary">임시저장</button>
+          <button type="submit" class="btn primary">제보 등록하기 <span>→</span></button>
+        </div>
+        <p class="demo-note">※ 시연용 기능입니다. 등록 내용은 현재 사용 중인 브라우저에만 저장되며 실제 기관에 신고되지 않습니다.</p>
+      </form>
+    </section>
+
+    <section id="boardPage" class="page">
+      <div class="page-heading board-heading"><div><span class="eyebrow">COMMUNITY BOARD</span><h1>함께 살펴보는 제보</h1><p>시민들이 공유한 보호 필요 사례를 확인해 보세요.</p></div><button class="btn primary" data-page="write">＋ 제보하기</button></div>
+      <div class="board-tools">
+        <div class="filter-tabs" id="filterTabs">
+          <button class="filter active" data-filter="전체">전체</button><button class="filter" data-filter="방치 의심">방치 의심</button><button class="filter" data-filter="학대 의심">학대 의심</button><button class="filter" data-filter="다친 동물 발견">다친 동물</button><button class="filter" data-filter="기타 보호 필요">기타</button>
+        </div>
+        <div class="board-search-sort">
+          <input type="search" id="boardSearch" class="board-search" placeholder="제목·지역 검색..." aria-label="제보 검색" />
+          <select id="boardSort" class="board-sort" aria-label="제보 정렬">
+            <option value="latest">최신순</option>
+            <option value="oldest">오래된순</option>
+          </select>
+          <span id="postCount" class="post-count"></span>
+        </div>
+      </div>
+      <div id="postList" class="post-grid"></div>
+      <p class="board-disclaimer">게시글은 사용자가 입력한 내용이며 사실 여부가 확인된 정보가 아닙니다. 개인을 추측하거나 비난하는 용도로 사용하지 마세요.</p>
+    </section>
+
+    <section id="detailPage" class="page">
+      <button class="back-link" data-page="board">← 게시판으로 돌아가기</button>
+      <article id="postDetail" class="panel detail-panel"></article>
+    </section>
+
+
+    <section id="mapPage" class="page">
+      <div class="page-heading"><span class="eyebrow">NEIGHBORHOOD REPORT MAP</span><h1>우리 동네 제보 지도</h1><p>정확한 집 주소 대신 구·동 등 대략적인 지역만 표시해요. 지도는 제보 분포를 보여주는 시연용 화면입니다.</p></div>
+      <div class="map-notice">📍 실제 위치를 표시하는 지도가 아니라, 개인정보 보호를 위해 지역 단위로 제보를 모아 보여주는 시연용 지도예요.</div>
+      <div class="demo-map" id="demoMap" aria-label="지역별 제보 현황 지도"><div class="map-river"></div><div class="map-road road-one"></div><div class="map-road road-two"></div><div class="map-district district-a">북쪽 지역</div><div class="map-district district-b">중앙 지역</div><div class="map-district district-c">남쪽 지역</div><div id="mapPins"></div></div>
+      <div class="map-summary"><strong id="mapSummary">지역별 제보를 불러오는 중...</strong><span>※ 예시 게시글은 실제 사건이 아닙니다.</span></div>
+      <div class="map-region-list" id="mapRegionList"></div>
+    </section>
+
+    <section id="quizPage" class="page">
+      <div class="page-heading"><span class="eyebrow">ANIMAL CARE QUIZ</span><h1>동물 보호 상식 퀴즈</h1><p>간단한 퀴즈를 풀면서 안전하고 올바른 대처 방법을 알아봐요.</p></div>
+      <div class="quiz-panel panel" id="quizPanel"><div class="quiz-progress"><span id="quizProgress">문제 1 / 5</span><span id="quizScore">맞힌 문제 0개</span></div><div class="quiz-progress-track"><span id="quizProgressBar"></span></div><h2 id="quizQuestion"></h2><div id="quizAnswers" class="quiz-answers"></div><p id="quizFeedback" class="quiz-feedback" aria-live="polite"></p><div class="quiz-actions"><button id="quizNext" class="btn primary" disabled>다음 문제 →</button></div></div>
+    </section>
+
+    <section id="myPage" class="page">
+      <div class="page-heading"><span class="eyebrow">MY REPORTS</span><h1>나의 제보 기록</h1><p>이 브라우저에서 작성한 제보를 확인하고 관리할 수 있어요.</p></div>
+      <div class="my-report-note">🔒 제보 기록은 현재 브라우저에만 저장돼요. 다른 기기와 공유되거나 실제 기관에 전달되지 않습니다.</div>
+      <div class="draft-section" style="margin-bottom: 24px;">
+        <h2 style="font-size: 1.15rem; margin-bottom: 12px;">임시저장된 제보</h2>
+        <div id="draftList" class="my-report-list"></div>
+      </div>
+      <h2 style="font-size: 1.15rem; margin-bottom: 12px;">등록한 제보</h2>
+      <div id="myReportList" class="my-report-list"></div>
+    </section>
+
+    <section id="infoPage" class="page">
+      <div class="page-heading"><span class="eyebrow">CARE & REPORT GUIDE</span><h1>도움이 필요한 동물을 발견했다면</h1><p>당황하지 말고 안전을 먼저 챙긴 뒤, 확인한 사실을 공식 기관에 전달해 주세요.</p></div>
+      <div class="urgent-banner"><div class="urgent-icon">!</div><div><strong>지금 학대가 진행 중이거나 사람·동물의 안전이 급박하게 위험한가요?</strong><p>현장에 직접 개입하지 말고 안전한 곳으로 이동한 뒤 경찰 <b>112</b>에 도움을 요청하세요.</p></div></div>
+      <div class="guide-section-title"><span class="eyebrow">STEP BY STEP</span><h2>신고 전, 이렇게 준비해요</h2></div>
+      <div class="guide-grid detailed-guides">
+        <article class="guide-card"><span>01</span><div class="guide-icon">🛡️</div><h3>안전한 거리 확보</h3><p>동물에게 가까이 다가가거나 직접 만지지 마세요. 공격성이나 질병 여부를 알 수 없으므로 안전한 장소에서 상황을 살펴보세요. 위험한 사람과 마주쳤다면 대치하지 말고 자리를 피하세요.</p></article>
+        <article class="guide-card"><span>02</span><div class="guide-icon">📝</div><h3>확인한 사실 기록</h3><p>발견한 날짜와 시간, 장소(가능하면 건물명·도로명 등 위치를 확인), 동물의 종류와 특징, 직접 목격한 행동을 적어 두세요. 추측이나 소문은 사실처럼 쓰지 마세요.</p></article>
+        <article class="guide-card"><span>03</span><div class="guide-icon">📷</div><h3>자료는 안전하게 보관</h3><p>안전할 때만 멀리서 사진이나 영상을 남기세요. 원본은 편집하지 않고 보관하고, 촬영 때문에 위험한 장소에 접근하지 마세요. 온라인 게시판이나 SNS에 공개하기보다 담당 기관에 전달하세요.</p></article>
+        <article class="guide-card"><span>04</span><div class="guide-icon">🔒</div><h3>개인정보 가리기</h3><p>게시판에 올리는 사진과 글에는 사람 얼굴, 차량번호, 집 내부, 상세한 개인 주소, 전화번호 등이 노출되지 않도록 해 주세요. 다른 사람을 공개적으로 지목하거나 비난하지 마세요.</p></article>
+      </div>
+      <div class="guide-section-title"><span class="eyebrow">WHERE TO REPORT</span><h2>상황에 따라 신고할 곳이 달라요</h2></div>
+      <div class="report-destination-grid">
+        <article class="destination-card urgent"><span class="destination-label">긴급 상황 · 진행 중인 학대</span><h3>경찰 112</h3><p>학대 행위가 현재 진행 중이거나 사람·동물의 안전에 즉각적인 위험이 있는 경우 경찰에 신고하세요. 안전한 곳에서 위치와 현재 상황을 전달하세요.</p><a href="tel:112" class="destination-link">112 전화하기 ↗</a></article>
+        <article class="destination-card"><span class="destination-label">동물 학대 · 방치 의심</span><h3>관할 시·군·구 동물보호 담당 부서</h3><p>학대가 의심되는 상황이나 방치 사례는 해당 지역 지방자치단체 또는 동물보호센터에 알릴 수 있어요. 국가동물보호정보시스템에서 담당 부서를 확인하세요.</p><a href="https://www.animal.go.kr/" target="_blank" rel="noopener">국가동물보호정보시스템 ↗</a></article>
+        <article class="destination-card"><span class="destination-label">유실·유기동물 발견</span><h3>지자체 또는 동물보호상담센터</h3><p>주인 없이 돌아다니는 유실·유기동물은 관할 지자체에 신고할 수 있어요. 2026년 안내 기준 동물보호상담센터 1577-0954의 1번을 통해 관할 지자체로 연결받는 방법도 있어요.</p><a href="tel:15770954" class="destination-link">1577-0954 전화하기 ↗</a></article>
+      </div>
+      <div class="guide-section-title"><span class="eyebrow">REPORT CHECKLIST</span><h2>신고할 때 전달하면 좋은 내용</h2></div>
+      <div class="checklist-panel">
+        <ul><li>발견한 날짜와 시간</li><li>발견 장소와 다시 찾을 수 있는 위치 정보</li><li>동물의 종류, 색, 크기 등 알아볼 수 있는 특징</li><li>직접 목격한 상황과 현재 동물의 상태</li><li>안전하게 확보한 사진·영상 등 자료가 있는지</li></ul>
+        <p>정확히 모르는 내용은 모른다고 말해도 괜찮아요. 확인한 사실과 추측을 구분해 전달하는 것이 중요해요.</p>
+      </div>
+      <div class="official-box"><div class="official-mark">🤎</div><div><strong>멍든마음은 실제 신고를 접수하는 기관이 아니에요.</strong><p>이 웹사이트의 제보 등록은 해커톤 시연용 게시판에 저장됩니다. 실제 구조 요청이나 수사 접수는 되지 않으므로 위 공식 기관을 이용해 주세요. 신고인의 신분은 동물보호법 제39조에 따라 보호되도록 규정되어 있어요.</p></div></div>
+      <p class="source-note">안내 참고: 동물보호법 제39조, 농림축산식품부 유실·유기동물 신고체계 안내, 인천광역시 동물보호 안내. 지역과 상황에 따라 담당 기관 및 절차가 다를 수 있으니 공식 안내를 확인해 주세요.</p>
+    </section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#" data-page="home"><img class="brand-puppy" src="puppy-logo.png" alt="" /> 멍든마음</a><p>작은 관심이 생명을 지킵니다.</p><small>본 웹사이트는 해커톤 시연을 위한 데모이며 실제 신고 서비스가 아닙니다.</small></footer>
+  
+  <div id="authModal" class="auth-modal" aria-hidden="true" role="dialog" aria-labelledby="authModalTitle">
+    <div class="auth-modal-backdrop" id="authModalBackdrop"></div>
+    <div class="auth-modal-dialog panel">
+      <button type="button" class="auth-modal-close" id="closeAuthModalBtn" aria-label="닫기">×</button>
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" data-auth-tab="login">로그인</button>
+        <button type="button" class="auth-tab" data-auth-tab="signup">회원가입</button>
+      </div>
+      <h2 id="authModalTitle">멍든마음 로그인</h2>
+      <p class="auth-desc">브라우저에 저장되는 시연용 계정입니다. 실제 비밀번호 대신 간단한 테스트용 정보를 입력해 주세요.</p>
+      <form id="loginForm" class="auth-form">
+        <label class="field">이메일 (또는 아이디)
+          <input type="text" id="loginEmail" required placeholder="예: test@example.com" autocomplete="username" />
+        </label>
+        <label class="field">비밀번호
+          <input type="password" id="loginPassword" required placeholder="비밀번호 입력" autocomplete="current-password" />
+        </label>
+        <button type="submit" class="btn primary auth-submit">로그인하기</button>
+      </form>
+      <form id="signupForm" class="auth-form" style="display:none;">
+        <label class="field">닉네임
+          <input type="text" id="signupNickname" maxlength="20" required placeholder="예: 따뜻한발자국" />
+        </label>
+        <div class="field">
+          <label for="signupEmail">이메일 (또는 아이디)</label>
+          <div class="input-with-btn">
+            <input type="text" id="signupEmail" required placeholder="예: test@example.com" autocomplete="username" />
+            <button type="button" class="btn secondary check-dup-btn" id="checkEmailBtn">중복 확인</button>
+          </div>
+          <small id="emailCheckMsg" class="field-status" aria-live="polite"></small>
+        </div>
+        <label class="field">비밀번호
+          <input type="password" id="signupPassword" minlength="4" required placeholder="4자 이상 입력" autocomplete="new-password" />
+        </label>
+        <button type="submit" class="btn primary auth-submit">가입하고 시작하기</button>
+      </form>
+      <p class="auth-demo-note">※ 해커톤 시연용 기능으로 모든 계정 정보는 현재 브라우저의 localStorage에만 저장됩니다.</p>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
